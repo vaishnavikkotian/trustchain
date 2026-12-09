@@ -1,0 +1,6 @@
+.env
+instance/
+demo_qr/
+__pycache__/
+.venv/
+.venv/ 

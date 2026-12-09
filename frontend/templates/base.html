@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}TRUSTCHAIN{% endblock %}</title>
+<link rel="icon" href="/static/img/logo.svg">
+<link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/static/vendor/bootstrap-icons.min.css">
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top"><div class="container">
+  <a class="brand" href="/"><img src="/static/img/logo.svg" width="30" height="30" alt=""><div>TRUST<span>CHAIN</span></div></a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto">
+    <li><a class="nav-link" href="/">Home</a></li>
+    <li><a class="nav-link" href="/#about">About</a></li>
+    <li><a class="nav-link" href="/#how">How It Works</a></li>
+    <li><a class="nav-link" href="/verify">Verify Product</a></li>
+    <li><a class="nav-link" href="/account">My Scans</a></li>
+    <li><a class="nav-link" href="/manufacturer/login">Manufacturer Login</a></li>
+    <li><a class="nav-link" href="/admin/login">Admin Login</a></li>
+  </ul></div>
+</div></nav>
+<main>{% block main %}{% endblock %}</main>
+<footer class="py-4 mt-5"><div class="container d-flex flex-wrap justify-content-between gap-2">
+  <div><strong>TRUSTCHAIN</strong> · Verify Authenticity. Build Digital Trust.<br>Blockchain-Based Product Authentication Using QR Code &amp; SHA-256</div>
+  <div class="text-lg-end">BE Mini-Project · Cybersecurity · 2026–27 · CSE (ICB), A J Institute of Engineering and Technology<br>Vaishnavi · Nidhi · Sushmitha · Punya · Guide: Mrs. Jamuna</div>
+</div></footer>
+<div id="toasts" aria-live="polite"></div>
+<div class="modal fade" id="confirm" tabindex="-1" aria-labelledby="confirm-title"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" id="confirm-title">Please confirm</h2></div>
+  <div class="modal-body" id="confirm-text"></div>
+  <div class="modal-footer"><button class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-teal" id="confirm-yes">Confirm</button></div>
+</div></div></div>
+<script src="/static/vendor/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+{% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Verify Product · TRUSTCHAIN{% endblock %}
+{% block main %}<div class="container py-4">
+<h1 class="h2">Verify your product</h1><p class="text-muted">Each successful check is counted. A later check of the same unit is reported as a duplicate.</p>
+<div class="panel mb-3"><div class="row g-2 align-items-center">
+  <div class="col-md-4"><input class="form-control" id="city" maxlength="60" placeholder="Your city (optional)" aria-label="City"></div>
+  <div class="col-md-8"><div class="form-check"><input class="form-check-input" type="checkbox" id="share"><label class="form-check-label text-muted" for="share">Share my approximate location to help detect counterfeit hotspots (optional)</label></div></div>
+</div></div>
+<div id="working" class="alert alert-info d-none"><span class="spinner-border spinner-border-sm"></span> Verifying with the server…</div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="panel h-100"><h2 class="h5"><i class="bi bi-camera icon"></i> Scan with camera</h2>
+    <div id="camera-box" class="d-none"><video id="video" muted playsinline></video><button class="btn btn-ghost w-100 mt-2" id="camera-stop">Stop camera</button></div>
+    <button class="btn btn-teal w-100" id="camera-start">Start camera</button></div></div>
+  <div class="col-lg-4"><form class="panel h-100" id="upload-form" novalidate><h2 class="h5"><i class="bi bi-image icon"></i> Upload QR image</h2>
+    <input class="form-control mb-3" type="file" id="file" name="file" accept="image/*" required aria-label="QR image">
+    <button class="btn btn-teal w-100">Verify image</button></form></div>
+  <div class="col-lg-4"><form class="panel h-100" id="manual-form" novalidate><h2 class="h5"><i class="bi bi-keyboard icon"></i> Enter manually</h2>
+    <textarea class="form-control mb-2 mono" name="value" rows="3" required minlength="3" maxlength="1200" placeholder="TC-XXXX-XXXX-XXXX-XXXX, token, or product ID" aria-label="Verification code, token or product ID"></textarea>
+    <p class="text-muted small">A product ID or serial alone cannot prove authenticity.</p>
+    <button class="btn btn-teal w-100">Submit</button></form></div>
+</div></div>{% endblock %}
+{% block scripts %}<script src="/static/vendor/jsQR.js"></script><script src="/static/js/verify.js"></script>{% endblock %}
